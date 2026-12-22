@@ -1,46 +1,47 @@
-AI Usage Log
-This file records AI assistance used while building the SAR Logistics take-home assignment. Review and edit the entries so they accurately reflect the prompts and tools you personally used. Do not claim a prompt or validation step that you did not perform.
-Prompts Used
-1. Project structure and implementation plan
-Prompt: "Help me break down this logistics sales and operations dashboard assignment into frontend pages, reusable components, and FastAPI backend modules."
+# AI Usage Log
 
-How the output was used: Used as a starting point for organizing the dashboard, data-quality report, enquiry tracker, and API responsibilities. The final implementation and file structure should be checked against the repository.
-2. Dashboard UI
-Prompt: "Create a React dashboard using Tailwind CSS with KPI cards, filters, zone and branch performance charts, and salesperson rankings."
+AI assistance used while building the SAR Logistics take-home assignment.
 
-How the output was used: Used as a UI implementation reference. Components were integrated and should be tested with the actual API responses.
-3. Data cleaning and analytics
-Prompt: "Help design a Pandas data-cleaning pipeline for shipment records and calculate revenue, cost, gross profit, payment duration, and operational exceptions."
+## Key prompts
 
-How the output was used: Used to draft data-processing logic. Financial rules, date parsing, duplicate handling, and currency conversion require independent validation against the source dataset.
-4. Enquiry tracker
-Prompt: "Build a React enquiry tracker with create, search, stage updates, due-today and overdue views, and localStorage persistence."
+### 1. Project structure and plan
+> "Help me break down this logistics sales and operations dashboard assignment into frontend pages, reusable components, and FastAPI backend modules."
 
-How the output was used: Used as a starting point for the client-side enquiry workflow. Persistence limitations were documented in the README.
-AI Errors / Issues Identified and How They Were Caught
-1. Router context error
-AI output / issue: The navigation used React Router NavLink, but the rendered application was not inside a <BrowserRouter>. This caused the runtime error: useLocation() may be used only in the context of a <Router> component.
+**Used for:** organising the dashboard, data quality report, enquiry tracker and API responsibilities.
 
-How it was caught: Running the Vite application in the browser produced the React Router stack trace.
+### 2. Dashboard UI
+> "Create a React dashboard using Tailwind CSS with KPI cards, filters, zone and branch performance charts, and salesperson rankings."
 
-Correction: Wrap <App /> in <BrowserRouter> in the application entry point (main.jsx) and ensure there is only one top-level router.
-2. Sidebar styling / layout issue
-AI output / issue: The first navigation layout appeared as plain links and did not provide a clear sidebar structure. The page also showed horizontal overflow in the browser view.
+**Used for:** a starting point for the UI components, to be connected to the API.
 
-How it was caught: Visual inspection of the running application showed the links at the top of the page and content extending beyond the viewport.
+### 3. Data cleaning and analytics
+> "Help design a Pandas data-cleaning pipeline for shipment records and calculate revenue, cost, gross profit, payment duration, and operational exceptions."
 
-Correction: Apply explicit sidebar layout and Tailwind styling, then verify the main content offset, responsive behavior, and horizontal overflow at different viewport widths.
-3. Data assumptions requiring verification
-AI output / issue: Suggested data-cleaning and currency-conversion logic can introduce assumptions that are not specified by the source dataset, such as exchange rates or how ambiguous records should be treated.
+**Used for:** drafting the data processing logic. Date parsing, duplicates and currency conversion need checking against the CSV.
 
-How it was caught: Comparing the proposed logic with the assignment requirements and inspecting the dataset fields.
+### 4. Enquiry tracker
+> "Build a React enquiry tracker with create, search, stage updates, due-today and overdue views, and localStorage persistence."
 
-Correction: Treat exchange rates as explicit assumptions unless authoritative rates are supplied; flag unknown currencies and invalid records; verify before/after totals and example issue rows before submission.
-Human Verification
-Before submission, I will verify:
-- KPI totals against independent calculations from the CSV.
-- Filters and charts against API responses.
-- Every data-quality category and representative example row.
-- Enquiry creation, stage changes, deletion, and persistence after refresh.
-- The deployed application and README setup instructions.
-AI-generated code is a starting point, not proof of correctness. Final decisions, testing, and submitted results must reflect the actual implementation.
+**Used for:** the starting point of the enquiry workflow.
+
+## Where the AI got it wrong
+
+### 1. Router context error
+- **Problem:** navigation used React Router `NavLink`, but the app was not inside `<BrowserRouter>`.
+- **How I noticed:** running the app showed `useLocation() may be used only in the context of a <Router> component`.
+- **Fix:** wrapped `<App />` in `<BrowserRouter>` in `main.jsx`.
+
+### 2. Sidebar layout
+- **Problem:** the navigation showed as plain links and the page scrolled sideways.
+- **How I noticed:** visual check in the browser.
+- **Fix:** added a proper sidebar layout with Tailwind classes.
+
+### 3. Invisible "Add Enquiry" button
+- **Problem:** the button used `bg-primary`, which produced no background, leaving white text on white.
+- **How I noticed:** reviewing a screenshot of the running page.
+- **Fix:** replaced it with `bg-blue-600`.
+
+### 4. Assumptions in data cleaning
+- **Problem:** suggested cleaning logic can assume things the data does not give, such as exchange rates.
+- **How I noticed:** comparing it with the assignment and the CSV columns.
+- **Fix:** exchange rates are stated as assumptions, and doubtful records are flagged.

@@ -1,131 +1,157 @@
-SAR Logistics — Sales & Operations Dashboard
-A sales and operations dashboard with shipment analytics, data-quality reporting, and a lightweight enquiry tracker, built for the SAR Group Engineer Intern take-home assignment.
-Features
-1. Sales & Operations Dashboard
-- KPI cards for total revenue, gross profit, gross-profit percentage, job count, and average invoice-to-payment time.
-- Filters for month, zone, branch, salesperson, mode, and direction.
-- Zone and branch performance comparisons.
-- Salesperson revenue and gross-profit rankings.
-- Operational exceptions, including negative-margin shipments, invoices unpaid for more than 60 days, and delivered shipments without an invoice.
-2. Data Quality
-- Reports detected data-quality issues and representative records.
-- Documents whether records are corrected, excluded, or flagged.
-- Compares financial totals before and after the selected cleaning rules.
-- Explains issues that should be sent back to branches for confirmation.
-3. Enquiry Tracker
-- Create and track customer enquiries.
-- Capture customer/contact details, mode, origin, destination, expected volume, and follow-up date.
-- Track stages: New, Quoted, Won, and Lost.
-- Identify enquiries due today and overdue.
-- Uses browser localStorage for persistence in this take-home implementation.
-Tech Stack
-- Frontend: React, Vite, React Router, Tailwind CSS, Recharts, Lucide React
-- Backend: Python, FastAPI, Pandas, NumPy
-- Enquiry persistence: Browser localStorage
-Project Structure
-sar-logistics-dashboard/
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── style.css
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-├── backend/
-│   ├── data/
-│   │   └── shipments.csv
-│   ├── routes/
-│   ├── services/
-│   ├── main.py
-│   └── requirements.txt
-├── README.md
-├── AI_LOG.md
-└── .gitignore
-Adjust this tree if your final repository uses different filenames or folders.
-Run Locally
-Requirements
-- Python 3.10+
-- Node.js 18+
-- npm
-1. Start the backend
+# SAR Logistics: Sales & Operations Dashboard
+
+A sales and operations dashboard, a data quality report and a small enquiry tracker, built for the SAR Group Engineer Intern take-home assignment.
+
+- **Live application:** TODO add Vercel URL
+- **GitHub repository:** TODO add repository URL
+
+The backend runs on a free hosting plan, so the first load may take about a minute.
+
+## Features
+
+**Dashboard**
+- KPI cards: revenue, gross profit, GP %, number of jobs, average days from invoice to payment (INR)
+- Filters: month, zone, branch, salesperson, mode, direction
+- Zone and branch comparison
+- Salesperson ranking by revenue and GP
+- Exceptions: negative margin, unpaid for more than 60 days, delivered without invoice
+
+**Data quality**
+- Issues found, how they are handled, and their effect on totals
+
+**Enquiry tracker**
+- Add enquiries with customer, contact, mode, origin, destination, volume and follow-up date
+- Stages: New, Quoted, Won, Lost
+- Follow-ups due today and overdue
+- Data is saved in browser `localStorage`
+
+## Tech stack
+
+- **Frontend:** React, Vite, React Router, Tailwind CSS, Recharts, Lucide React
+- **Backend:** Python, FastAPI, Pandas, NumPy
+
+## Project structure
+
+```
+backend/
+  requirements.txt
+  src/
+    main.py
+    data/shipments.csv
+    routes/dashboard.py
+    services/data_cleaning.py
+    services/dashboard_analysis.py
+frontend/
+  package.json
+  src/
+    components/
+    pages/
+```
+
+## Run locally
+
+Requires Python 3.10+ and a current Node.js LTS release.
+
+**Backend**
+
+```bash
 cd backend
 python -m venv .venv
-Activate the virtual environment:
-
-Windows PowerShell
-.venv\Scripts\Activate.ps1
-macOS / Linux
-source .venv/bin/activate
-Install dependencies and start FastAPI:
+.venv\Scripts\Activate.ps1        # Windows PowerShell
+# source .venv/bin/activate       # macOS / Linux
 pip install -r requirements.txt
-uvicorn main:app --reload
-Backend:
-- API: http://127.0.0.1:8000
-- API documentation: http://127.0.0.1:8000/docs
-2. Start the frontend
-Open a second terminal:
+uvicorn main:app --app-dir src --reload
+```
+
+API: http://127.0.0.1:8000 (docs at `/docs`)
+
+**Frontend** (second terminal)
+
+```bash
 cd frontend
 npm install
-Create frontend/.env and set the backend URL:
+```
+
+Create `frontend/.env`:
+
+```
 VITE_API_URL=http://127.0.0.1:8000
-Start Vite:
+```
+
+```bash
 npm run dev
-Open the local URL printed by Vite, usually http://localhost:5173.
-Data Quality Decisions and Assumptions
-The supplied shipment dataset contains shipment/job records. The application should make its data treatment visible rather than silently changing business data.
+```
 
-Document the final implemented rules here after validating them against the supplied CSV. The following are important checks to report:
-- Duplicate job identifiers: identify duplicate rows and document which record is retained or whether duplicates are flagged.
-- Missing or invalid booking, invoice, and payment dates: flag them; do not invent dates.
-- Missing, non-numeric, or negative revenue/cost values: flag for review and explain whether the row is excluded from financial KPIs.
-- Unknown currency codes: do not silently treat them as INR. Flag these rows and exclude them from INR totals until a valid conversion rate is confirmed.
-- Negative gross profit / negative margin: retain as a business exception unless there is evidence that the source data is invalid.
-- Payment duration: calculate only when both invoice and payment dates are valid; flag negative durations for review.
-- Delivered jobs without invoices and invoices unpaid for more than 60 days: show as operational exceptions.
-Currency conversion
-The source data includes a currency field. If the source file or assignment does not provide authoritative exchange rates, any rates used by the application are assumptions, not verified financial rates. List the exact rates and effective date used in the deployed application here. Clearly label converted values as indicative until confirmed by SAR.
-Before/after financial totals
-The Data Quality page should define exactly:
-- which records are included in the “before cleaning” totals;
-- which records are excluded or corrected in the “after cleaning” totals;
-- how duplicates, invalid financial values, and unknown currencies are handled.
-Do not describe the totals as audited or authoritative. Verify the calculation and document the final values from the running application before submission.
-Enquiry Data and Login Approach
-The current enquiry tracker stores data in the browser's localStorage. This is suitable for demonstrating the workflow, but it is not shared between users, browsers, or devices and is not a production multi-user database.
+## Data quality report
 
-For a production version, I would add:
-- Authentication with a provider such as Clerk or an enterprise identity provider.
-- Role-based access for sales representatives, branch managers, and administrators.
-- A server-side database such as PostgreSQL.
-- API-side authorization and audit history for enquiry changes.
-- Validation and access controls for customer contact information.
-No login is implemented in this take-home version.
-Deployment
-A typical deployment setup is:
-- Frontend: Vercel
-- Backend: Render (or another Python-compatible hosting provider)
-Before deploying:
-1. Set VITE_API_URL to the public backend URL in the frontend hosting environment.
-2. Configure backend CORS to allow the deployed frontend origin.
-3. Ensure the shipment CSV is included in the backend deployment at the path expected by the application.
-4. Test all API endpoints and dashboard filters using the public frontend URL.
-5. Do not commit secrets or local environment files.
-Live application: Add deployed URL before submission.
+The file has 1,530 data rows and 1,500 unique job numbers.
 
-GitHub repository: Add public repository URL before submission.
-Known Limitations
-- Enquiry records are stored in local browser storage and are not synchronized across users.
-- Currency conversion depends on the rates documented above; confirm rates with the business before relying on converted financial values.
-- Data-quality rules are decision-support rules. Ambiguous records should be reviewed with the relevant branch rather than silently modified.
-- Authentication and production role-based access are not implemented.
-If I Had One More Week
-I would:
-1. Validate cleaning rules and currency assumptions with business stakeholders.
-2. Add PostgreSQL persistence and authentication for enquiries.
-3. Add role-based permissions and an audit trail.
-4. Add automated tests for data cleaning, KPI calculations, filters, and API endpoints.
-5. Improve accessibility, mobile layouts, and dashboard export functionality.
-6. Add deployment monitoring and structured logging.
+| Issue | Rows | Examples | Handling and reason |
+|---|---|---|---|
+| Exact duplicate rows | 30 extra | SAR26094, SAR27221, SAR26793 | Remove the extra copy, so jobs are not counted twice |
+| Booking dates in MM/DD/YYYY among DD/MM/YYYY | 52 | SAR26099, SAR27352, SAR27200 | Convert. 33 are impossible as DD/MM; 19 would fall before September as DD/MM |
+| Invoice date before booking date | 11 | SAR26205, SAR27164, SAR27450 | Flag; the correct date is unknown |
+| Mixed currencies (68 USD, 52 AED rows) | 120 | SAR27341 (USD), SAR27127 (AED) | Convert to INR before adding |
+| Revenue or cost about 10 times too large | 9 | SAR26703, SAR27487, SAR26691 | Exclude from totals and flag; likely typing errors, not confirmed |
+| Salesperson name variants | 34 | `priya nair`, `Rahul  Sharma`, `Priya N`, `Rahul S` | Standardise, so each person appears once |
+| Branch under the wrong zone (Pune as North) | 6 | SAR26851, SAR26002, SAR26989 | Correct to West |
+| Cancelled jobs with zero values | 105 | SAR27435, SAR26694, SAR27167 | Exclude from KPIs |
+| Cancelled jobs that still have values | 10 | SAR26655, SAR26178, SAR27256 | Exclude from KPIs; a cancelled job is not revenue |
+| Delivered without invoice date | 18 | SAR26291, SAR27046, SAR27056 | Keep and show as an exception |
+| Cost higher than revenue (excluding typing errors) | 15 | SAR27207, SAR26082, SAR26362 | Keep and show as an exception; may be a real loss |
+
+### Effect on headline numbers
+
+**Before cleaning** (all rows added as written, currencies mixed, so not a true INR figure):
+
+- Revenue: 342,963,333.47
+- Gross profit: 48,569,072.91
+
+**After cleaning** (duplicates, cancelled jobs and the 9 suspect rows removed; 1,376 jobs), by original currency:
+
+| Currency | Revenue | Gross profit |
+|---|---|---|
+| INR | 321,827,920.00 | 48,943,730.00 |
+| USD | 204,598.79 | 31,502.28 |
+| AED | 539,979.64 | 90,180.10 |
+
+**Combined INR total:** TODO revenue and GP from the dashboard with no filters
+
+**Exchange rates used:** TODO 1 USD = ___ INR, 1 AED = ___ INR, as of ___. These are assumptions, not rates supplied by SAR.
+
+### To send back to branches
+
+1. Confirm the 9 unusually large revenue and cost values.
+2. Correct the 11 invoices dated before booking.
+3. Raise missing invoices for delivered jobs, or explain why none is due.
+4. Explain why 10 cancelled jobs still carry revenue and cost.
+5. Use one date format, one currency field with an agreed rate, and fixed lists for salesperson, branch and zone.
+6. Stop duplicate entry by making the job number unique.
+
+## Key decisions and trade-offs
+
+- **FastAPI with Pandas:** cleaning rules stay in one place on the server.
+- **CSV instead of a database:** enough for a fixed 3-month extract, but there is no editing or history.
+- **localStorage for enquiries:** quick and needs no accounts, but data stays in one browser.
+- **Flag rather than silently change:** uncertain values are reported for the branch to confirm.
+
+## Login approach (not built)
+
+Each salesperson would sign in, for example with Supabase Auth. Every enquiry would store an `owner_id`, and a database row-level security rule would allow a user to read and change only rows where `owner_id` matches their own ID. Managers would get a separate role to see their branch or zone.
+
+In production I would store enquiries in PostgreSQL (for example through Supabase).
+
+## Known limitations
+
+- Enquiries are not shared between users, browsers or devices.
+- No login or roles.
+- Converted totals depend on the assumed exchange rates.
+
+## With one more week
+
+1. Confirm cleaning rules and exchange rates with the business.
+2. Add login and a database for enquiries.
+3. Add tests for cleaning, KPIs and filters.
+4. Improve mobile layout and add export.
+
+See `AI_LOG.md` for key prompts and where the AI was wrong.
