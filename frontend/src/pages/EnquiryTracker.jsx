@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import {
     Plus,
@@ -179,7 +178,7 @@ export default function EnquiryTracker() {
 
                 <button
                     onClick={() => setShowForm(true)}
-                    className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-blue-700"
+                    className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-blue-700"
                 >
                     <Plus size={18} />
                     Add Enquiry
@@ -285,14 +284,14 @@ export default function EnquiryTracker() {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search enquiries..."
-                                className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-primary sm:w-52"
+                                className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-blue-600 sm:w-52"
                             />
                         </div>
 
                         <select
                             value={stageFilter}
                             onChange={(e) => setStageFilter(e.target.value)}
-                            className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-primary"
+                            className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-600"
                         >
                             <option value="All">All Stages</option>
                             {stages.map((stage) => (
@@ -417,7 +416,7 @@ export default function EnquiryTracker() {
                                         value={form.customer}
                                         onChange={handleChange}
                                         required
-                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary"
+                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-600"
                                         placeholder="Enter customer name"
                                     />
                                 </div>
@@ -431,7 +430,7 @@ export default function EnquiryTracker() {
                                         value={form.contact}
                                         onChange={handleChange}
                                         required
-                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary"
+                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-600"
                                         placeholder="Email or phone"
                                     />
                                 </div>
@@ -444,7 +443,7 @@ export default function EnquiryTracker() {
                                         name="mode"
                                         value={form.mode}
                                         onChange={handleChange}
-                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary"
+                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-600"
                                     >
                                         <option value="Air">Air</option>
                                         <option value="Sea">Sea</option>
@@ -463,7 +462,7 @@ export default function EnquiryTracker() {
                                         value={form.expectedVolume}
                                         onChange={handleChange}
                                         required
-                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary"
+                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-600"
                                         placeholder="Enter expected volume"
                                     />
                                 </div>
@@ -477,7 +476,7 @@ export default function EnquiryTracker() {
                                         value={form.origin}
                                         onChange={handleChange}
                                         required
-                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary"
+                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-600"
                                         placeholder="Enter origin"
                                     />
                                 </div>
@@ -491,7 +490,7 @@ export default function EnquiryTracker() {
                                         value={form.destination}
                                         onChange={handleChange}
                                         required
-                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary"
+                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-600"
                                         placeholder="Enter destination"
                                     />
                                 </div>
@@ -507,7 +506,7 @@ export default function EnquiryTracker() {
                                         min={today}
                                         onChange={handleChange}
                                         required
-                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-primary"
+                                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-600"
                                     />
                                 </div>
                             </div>
@@ -523,7 +522,7 @@ export default function EnquiryTracker() {
 
                                 <button
                                     type="submit"
-                                    className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+                                    className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
                                 >
                                     Save Enquiry
                                 </button>
